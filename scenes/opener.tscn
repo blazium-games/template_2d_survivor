@@ -1,27 +1,119 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="2_hud"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/grass_patch.png" id="3_grass"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/ninja_blue.png" id="4_ninja"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/skull_red.png" id="5_skull"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/drop_shadow.png" id="6_shadow"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/sounds/strike_hit.ogg" id="7_hit"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/sounds/gem_coin.ogg" id="8_gem"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/sounds/out_of_reach.ogg" id="9_miss"]
 
 [node name="Opener" type="Node2D"]
 script = ExtResource("1_opener")
+
 [node name="SheetLens" type="Camera2D" parent="."]
-position = Vector2(320, 240)
+position = Vector2(320, 220)
+zoom = Vector2(1.9, 1.9)
+
+[node name="Field" type="TextureRect" parent="."]
+modulate = Color(0.45, 0.5, 0.5, 1)
+texture_repeat = 2
+offset_left = -160
+offset_top = -80
+offset_right = 800
+offset_bottom = 520
+mouse_filter = 2
+texture = ExtResource("3_grass")
+stretch_mode = 1
+
 [node name="SpawnRegion" type="ColorRect" parent="."]
 offset_left = 40
 offset_top = 40
 offset_right = 600
 offset_bottom = 400
-color = Color(0.12, 0.13, 0.16, 1)
+mouse_filter = 2
+color = Color(0.12, 0.13, 0.16, 0)
+
+[node name="Grass" type="TextureRect" parent="SpawnRegion"]
+texture_repeat = 2
+offset_right = 560
+offset_bottom = 360
+mouse_filter = 2
+texture = ExtResource("3_grass")
+stretch_mode = 1
+
+[node name="Edge" type="ReferenceRect" parent="SpawnRegion"]
+offset_left = -2
+offset_top = -2
+offset_right = 562
+offset_bottom = 362
+mouse_filter = 2
+border_color = Color(0.678, 0.255, 0.871, 1)
+border_width = 2.0
+editor_only = false
+
 [node name="Mover" type="ColorRect" parent="."]
+z_index = 1
 offset_left = 190
 offset_top = 190
 offset_right = 210
 offset_bottom = 210
-color = Color(0.9, 0.9, 0.95, 1)
+mouse_filter = 2
+color = Color(0.9, 0.9, 0.95, 0)
+
+[node name="Reach" type="Line2D" parent="Mover"]
+z_index = -1
+position = Vector2(10, 10)
+width = 1.5
+default_color = Color(1, 1, 1, 0.28)
+
+[node name="Shadow" type="Sprite2D" parent="Mover"]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(10, 19)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_shadow")
+
+[node name="Look" type="Sprite2D" parent="Mover"]
+position = Vector2(10, 7)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_ninja")
+hframes = 4
+vframes = 7
 
 [node name="Foe" type="ColorRect" parent="."]
 offset_left = 420
 offset_top = 180
 offset_right = 444
 offset_bottom = 204
-color = Color(0.8, 0.25, 0.25, 1)
+mouse_filter = 2
+color = Color(0.8, 0.25, 0.25, 0)
+
+[node name="Shadow" type="Sprite2D" parent="Foe"]
+modulate = Color(1, 1, 1, 0.6)
+position = Vector2(12, 23)
+scale = Vector2(2, 2)
+texture = ExtResource("6_shadow")
+
+[node name="Look" type="Sprite2D" parent="Foe"]
+position = Vector2(12, 9)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("5_skull")
+hframes = 4
+vframes = 4
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_hit")
+volume_db = -12.0
+
+[node name="GemSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_gem")
+volume_db = -16.0
+
+[node name="MissSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_miss")
+volume_db = -14.0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
