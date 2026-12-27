@@ -118,6 +118,7 @@ func _build_veil() -> void:
 
 func _text(words: String, px: int, at: Vector2, tint: Color) -> Label:
 	var label := Label.new()
+	label.add_theme_font_override("font", preload("res://assets/font_m5x7/m5x7.ttf"))
 	label.text = words
 	label.position = at
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
