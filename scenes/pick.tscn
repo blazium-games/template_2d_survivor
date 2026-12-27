@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="hud_font"]
+
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
 [ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/grass_patch.png" id="2_grass"]
 [ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/sprites/attack_upgrade.png" id="3_icon"]
@@ -36,6 +38,7 @@ offset_bottom = 46
 theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
 theme_override_colors/font_outline_color = Color(0.137, 0.11, 0.216, 1)
 theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("hud_font")
 theme_override_font_sizes/font_size = 32
 text = "LEVEL UP"
 horizontal_alignment = 1
@@ -92,6 +95,7 @@ offset_top = 50
 offset_right = 160
 offset_bottom = 66
 theme_override_colors/font_color = Color(0.93, 0.9, 0.97, 1)
+theme_override_fonts/font = ExtResource("hud_font")
 theme_override_font_sizes/font_size = 16
 text = "Sharper strike"
 horizontal_alignment = 1
@@ -101,6 +105,7 @@ offset_top = 72
 offset_right = 160
 offset_bottom = 88
 theme_override_colors/font_color = Color(0.84, 0.55, 0.95, 1)
+theme_override_fonts/font = ExtResource("hud_font")
 theme_override_font_sizes/font_size = 16
 text = "F or click to take"
 horizontal_alignment = 1
